@@ -1,0 +1,44 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { AuthProvider } from './context/AuthContext'
+import { ToastProvider } from './context/ToastContext'
+import Navbar from './components/layout/Navbar'
+import Footer from './components/layout/Footer'
+import ToastContainer from './components/ui/ToastContainer'
+import ProtectedRoute from './components/admin/ProtectedRoute'
+import HomePage from './pages/HomePage'
+import ProjectDetailsPage from './pages/ProjectDetailsPage'
+import AdminLoginPage from './pages/AdminLoginPage'
+import AdminDashboardPage from './pages/AdminDashboardPage'
+import NotFoundPage from './pages/NotFoundPage'
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <ToastProvider>
+        <BrowserRouter>
+          <div className="flex min-h-screen flex-col">
+            <Navbar />
+            <main className="flex-1">
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/projects/:id" element={<ProjectDetailsPage />} />
+                <Route path="/admin/login" element={<AdminLoginPage />} />
+                <Route
+                  path="/admin"
+                  element={
+                    <ProtectedRoute>
+                      <AdminDashboardPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </main>
+            <Footer />
+            <ToastContainer />
+          </div>
+        </BrowserRouter>
+      </ToastProvider>
+    </AuthProvider>
+  )
+}

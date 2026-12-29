@@ -1,0 +1,30 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // IMPORTANT: Replace REPLACE_WITH_ADMIN_UID with your exact Firebase Auth UID.
+    // Find it in: Firebase Console -> Authentication -> Users -> User UID
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == "REPLACE_WITH_ADMIN_UID";
+    }
+
+    match /projects/{allPaths=**} {
+      // Public visitors can load project screenshots on the portfolio site.
+      allow read: if true;
+
+      // Only the authorized admin can upload/replace image files up to 5 MB.
+      allow create, update: if isAdmin()
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|jpg|png|webp|gif)');
+
+      // Only the authorized admin can delete project images.
+      allow delete: if isAdmin();
+    }
+
+    // Default deny everything else.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

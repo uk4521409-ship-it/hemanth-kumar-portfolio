@@ -1,0 +1,68 @@
+[
+  {
+    "title": "CloudTask Workspace",
+    "category": "Full-Stack",
+    "shortDescription": "Real-time collaborative sprint board and team analytics dashboard powered by React, Node.js, and Firestore.",
+    "fullOverview": "CloudTask Workspace is a real-time project management platform designed for distributed engineering teams. It combines Kanban sprint boards, live presence indicators, role-based access control, and velocity reporting in a clean responsive interface.",
+    "problemStatement": "Small engineering teams often outgrow spreadsheets before enterprise tools become cost-effective, losing visibility into sprint blockers and delivery trends across time zones.",
+    "keyFeatures": [
+      "Real-time drag-and-drop Kanban board with optimistic updates",
+      "Role-based permissions for owners, maintainers, and guests",
+      "Automated weekly sprint velocity charts and CSV exports",
+      "Keyboard-first command palette for instant task filtering"
+    ],
+    "technologies": ["React", "Vite", "Tailwind CSS", "Firebase", "TypeScript", "Node.js"],
+    "role": "Full-Stack Developer",
+    "githubUrl": "https://github.com/uk4521409-ship-it",
+    "liveDemoUrl": "",
+    "imageUrl": "",
+    "imagePath": "",
+    "completionDate": "2026-11-18",
+    "status": "Completed",
+    "published": true
+  },
+  {
+    "title": "PulseAPI Monitor",
+    "category": "Backend",
+    "shortDescription": "Lightweight uptime monitoring and latency alerting platform with webhook notifications and incident timelines.",
+    "fullOverview": "PulseAPI Monitor continuously probes REST and GraphQL endpoints across configurable intervals, recording p95 response times, TLS certificate expiry, and downtime incidents with zero-latency dashboard alerts.",
+    "problemStatement": "Teams deploying microservices frequently discover outages from end users first because full observability suites require heavy configuration and high monthly minimums.",
+    "keyFeatures": [
+      "Configurable HTTP/HTTPS health checks and retry thresholds",
+      "Incident timeline logs with Slack and Discord webhook alerts",
+      "Latency percentile charts with 30-day retention windows",
+      "Public status page generator for stakeholder transparency"
+    ],
+    "technologies": ["Node.js", "Express", "PostgreSQL", "React", "Docker", "Tailwind CSS"],
+    "role": "Backend & UI Engineer",
+    "githubUrl": "https://github.com/uk4521409-ship-it",
+    "liveDemoUrl": "",
+    "imageUrl": "",
+    "imagePath": "",
+    "completionDate": "2026-09-05",
+    "status": "Completed",
+    "published": true
+  },
+  {
+    "title": "Academic Research Agent",
+    "category": "AI / ML",
+    "shortDescription": "AI-assisted study workflow that organizes lecture notes, surfaces citations, and generates structured summaries.",
+    "fullOverview": "An intelligent academic companion built to help students turn scattered PDFs, slides, and research links into searchable summaries, flashcard decks, and citation-ready outlines.",
+    "problemStatement": "Students spend hours cross-referencing long academic papers and lecture notes before exams without a single unified workspace to extract concepts and citations.",
+    "keyFeatures": [
+      "Document ingestion with structured topic extraction",
+      "Semantic Q&A grounded in uploaded study materials",
+      "Auto-generated revision checklists and concept timelines",
+      "Exportable Markdown study briefs for offline review"
+    ],
+    "technologies": ["Python", "FastAPI", "React", "Tailwind CSS", "Firebase", "REST API"],
+    "role": "Creator & Lead Developer",
+    "githubUrl": "https://github.com/uk4521409-ship-it/Academic-Agent",
+    "liveDemoUrl": "",
+    "imageUrl": "",
+    "imagePath": "",
+    "completionDate": "2026-07-22",
+    "status": "In Progress",
+    "published": true
+  }
+]
