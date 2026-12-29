@@ -15,7 +15,7 @@ export default function App() {
   return (
     <AuthProvider>
       <ToastProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <div className="flex min-h-screen flex-col">
             <Navbar />
             <main className="flex-1">

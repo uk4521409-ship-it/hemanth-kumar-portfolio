@@ -42,13 +42,13 @@ export default function Navbar() {
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
           {!isAdminArea &&
             NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.label}
-                href={link.href}
+                to={link.href}
                 className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-navy-800/80 hover:text-white"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           {isAdminArea && (
             <Link
@@ -89,14 +89,14 @@ export default function Navbar() {
           <div className="flex flex-col gap-1">
             {!isAdminArea &&
               NAV_LINKS.map((link) => (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
+                  to={link.href}
                   onClick={handleNavClick}
                   className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-navy-800 hover:text-white"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
             {isAdminArea && (
               <Link
