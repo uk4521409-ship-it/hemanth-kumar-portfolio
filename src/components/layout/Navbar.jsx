@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Code2, Menu, ShieldCheck, X } from 'lucide-react'
+import { Menu, ShieldCheck, X } from 'lucide-react'
 import { SITE_CONFIG } from '../../config/siteConfig'
 import { useAuth } from '../../context/AuthContext'
 
@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { label: 'About', href: '/#about' },
   { label: 'Skills', href: '/#skills' },
   { label: 'Projects', href: '/#projects' },
+  { label: 'Education', href: '/#education' },
   { label: 'Contact', href: '/#contact' },
 ]
 
@@ -23,17 +24,17 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-800/70 bg-navy-950/75 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-slate-800/70 bg-navy-950/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
           onClick={handleNavClick}
           className="group flex items-center gap-2.5 text-white focus:outline-none"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-electric-400/30 bg-electric-500/15 text-electric-300 transition-all duration-200 group-hover:border-electric-400/60 group-hover:bg-electric-500/25">
-            <Code2 className="h-[18px] w-[18px]" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700/80 bg-navy-800 text-xs font-bold tracking-tight text-electric-300 transition-colors group-hover:border-electric-400/60">
+            {SITE_CONFIG.shortName}
           </span>
-          <span className="text-sm font-bold tracking-tight sm:text-base">
+          <span className="text-sm font-semibold tracking-tight sm:text-base">
             {SITE_CONFIG.name}
           </span>
         </Link>

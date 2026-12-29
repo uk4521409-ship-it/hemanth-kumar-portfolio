@@ -1,65 +1,137 @@
 export const SITE_CONFIG = {
   name: 'Hemanth Kumar',
   shortName: 'HK',
-  role: 'Full-Stack Developer',
-  tagline: 'Building reliable, cloud-connected web applications with clean architecture and modern interfaces.',
+  role: 'Full Stack Developer',
+  headline:
+    'Electronics and Communication Engineering Student | Java Developer | Full Stack Developer',
+  tagline:
+    'Focused on writing clean Java and full-stack web applications that solve real-world problems with reliable backend logic and simple, accessible interfaces.',
   location: 'Chennai, India',
   email: 'uk4521409@gmail.com',
   githubUrl: 'https://github.com/uk4521409-ship-it',
-  linkedinUrl: '',
-  availability: 'Open to full-time & freelance opportunities',
+  // Replace with your exact LinkedIn profile URL (e.g. https://www.linkedin.com/in/your-handle)
+  linkedinUrl: 'https://www.linkedin.com',
+  // Drop your portrait image into public/profile.jpg and set `${import.meta.env.BASE_URL}profile.jpg`
+  photoUrl: '',
+  // Drop a custom PDF into public/resume.pdf and set `${import.meta.env.BASE_URL}resume.pdf` to trigger direct file download
+  resumeUrl: '',
   aboutParagraphs: [
-    'I am a software developer focused on turning real-world problems into fast, maintainable web applications. My workflow blends clean component architecture, thoughtful UI design, and scalable cloud backends.',
-    'This portfolio is powered directly by Firebase Cloud Firestore and Firebase Storage — allowing me to publish, update, and showcase new engineering projects in real time from a secure admin dashboard.',
+    'I am pursuing a B.E. in Electronics and Communication Engineering with a strong interest in software engineering, Java development, and structured problem-solving.',
+    'Alongside my core ECE foundation, I actively develop full-stack web applications using modern frontend and backend technologies — from responsive React.js interfaces to Express.js APIs, MySQL schemas, and Firebase cloud databases.',
+    'I enjoy turning practical ideas into dependable, real-world software, and I am continuously sharpening my engineering skills as I prepare to contribute to a product-focused software development team.',
   ],
-  highlights: [
-    { label: 'Focus', value: 'Full-Stack Web Apps' },
-    { label: 'Cloud Stack', value: 'Firebase & REST APIs' },
-    { label: 'Approach', value: 'Clean, Responsive UI' },
+  aboutHighlights: [
+    { label: 'Degree', value: 'B.E. ECE' },
+    { label: 'Core Focus', value: 'Java & Full Stack' },
+    { label: 'Goal', value: 'Real-World Software' },
   ],
   skillGroups: [
     {
+      title: 'Programming',
+      key: 'code',
+      items: ['Java', 'JavaScript'],
+    },
+    {
       title: 'Frontend',
-      items: ['React', 'JavaScript (ES6+)', 'TypeScript', 'Tailwind CSS', 'Vite', 'HTML5 / CSS3'],
+      key: 'layout',
+      items: ['HTML', 'CSS', 'React.js'],
     },
     {
-      title: 'Backend & Cloud',
-      items: ['Firebase Firestore', 'Firebase Auth', 'Firebase Storage', 'Node.js', 'Express', 'REST APIs'],
+      title: 'Backend',
+      key: 'server',
+      items: ['Node.js', 'Express.js'],
     },
     {
-      title: 'Tools & Workflow',
-      items: ['Git & GitHub', 'Vercel', 'VS Code', 'Responsive Design', 'Security Rules', 'CI / CD'],
+      title: 'Database',
+      key: 'database',
+      items: ['MySQL', 'Firebase'],
+    },
+    {
+      title: 'Tools',
+      key: 'wrench',
+      items: ['Git', 'GitHub', 'VS Code'],
+    },
+  ],
+  education: [
+    {
+      degree: 'B.E. Electronics and Communication Engineering',
+      institution: 'Undergraduate Engineering Program',
+      period: 'Currently Pursuing',
+      summary:
+        'Building a strong foundation in analytical thinking, core electronics, and software development — applying engineering discipline to Java programming and full-stack web applications.',
+      focusAreas: [
+        'Java & Object-Oriented Programming',
+        'Problem Solving & Data Structures',
+        'Database Management (MySQL & Firebase)',
+        'Full-Stack Web Development',
+        'Digital Electronics & Communication',
+      ],
     },
   ],
 }
 
+/**
+ * Verified public repositories from GitHub shown strictly as a clean preview
+ * until Firebase environment secrets are configured.
+ * Once Firebase is connected, live Cloud Firestore projects replace this list automatically.
+ */
+export const FEATURED_GITHUB_PROJECTS = [
+  {
+    id: 'featured-portfolio',
+    title: 'Developer Portfolio Platform',
+    category: 'Full-Stack',
+    shortDescription:
+      'Responsive developer portfolio featuring a real-time Firebase Cloud Firestore database, Storage image uploads, role-restricted Admin Dashboard, and clean recruiter-focused UI.',
+    technologies: ['React.js', 'Vite', 'Tailwind CSS', 'Firebase'],
+    githubUrl: 'https://github.com/uk4521409-ship-it/hemanth-kumar-portfolio',
+    liveDemoUrl: 'https://uk4521409-ship-it.github.io/hemanth-kumar-portfolio/',
+    status: 'Completed',
+    completionDate: '2026-12-29',
+    featured: true,
+    isExternalPreview: true,
+  },
+  {
+    id: 'featured-academic-agent',
+    title: 'Academic Agent',
+    category: 'Full-Stack',
+    shortDescription:
+      'Web application built with TypeScript, JavaScript, Node.js, and Firebase that integrates the Gemini API to assist with structured academic workflows.',
+    technologies: ['TypeScript', 'JavaScript', 'Node.js', 'Firebase'],
+    githubUrl: 'https://github.com/uk4521409-ship-it/Academic-Agent',
+    liveDemoUrl: '',
+    status: 'Completed',
+    completionDate: '2026-09-06',
+    featured: true,
+    isExternalPreview: true,
+  },
+]
+
 export const PROJECT_CATEGORIES = [
   'Full-Stack',
+  'Java',
   'Frontend',
   'Backend',
   'AI / ML',
-  'Mobile',
-  'DevTools',
-  'UI / UX',
+  'Database',
   'Other',
 ]
 
 export const PROJECT_STATUSES = ['Completed', 'In Progress']
 
 export const TECH_SUGGESTIONS = [
-  'React',
-  'Vite',
-  'Tailwind CSS',
-  'Firebase',
-  'Firestore',
-  'TypeScript',
+  'Java',
   'JavaScript',
+  'React.js',
   'Node.js',
-  'Express',
-  'Python',
-  'FastAPI',
-  'PostgreSQL',
-  'MongoDB',
-  'Docker',
-  'Vercel',
+  'Express.js',
+  'MySQL',
+  'Firebase',
+  'HTML',
+  'CSS',
+  'Tailwind CSS',
+  'TypeScript',
+  'Git',
+  'GitHub',
+  'VS Code',
+  'REST API',
 ]

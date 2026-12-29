@@ -1,23 +1,25 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import {
   AlertCircle,
   ArrowDownRight,
-  ArrowRight,
-  CheckCircle2,
   Code2,
+  Database,
+  FileDown,
   FolderGit2,
   Github,
-  Layers,
+  GraduationCap,
+  Layout,
+  Linkedin,
   Mail,
   MapPin,
   RefreshCw,
   Search,
-  Sparkles,
-  Terminal,
+  Server,
+  Wrench,
   X,
 } from 'lucide-react'
-import { SITE_CONFIG } from '../config/siteConfig'
+import { FEATURED_GITHUB_PROJECTS, SITE_CONFIG } from '../config/siteConfig'
 import { isFirebaseConfigured } from '../config/firebase'
 import {
   getFriendlyFirebaseError,
@@ -27,6 +29,14 @@ import ProjectCard from '../components/portfolio/ProjectCard'
 import ProjectSkeleton from '../components/portfolio/ProjectSkeleton'
 import EmptyState from '../components/ui/EmptyState'
 import FirebaseSetupNotice from '../components/ui/FirebaseSetupNotice'
+
+const SKILL_ICON_MAP = {
+  code: Code2,
+  layout: Layout,
+  server: Server,
+  database: Database,
+  wrench: Wrench,
+}
 
 export default function HomePage() {
   const { hash } = useLocation()
@@ -72,14 +82,16 @@ export default function HomePage() {
     return unsubscribe
   }, [retryKey])
 
+  const displayedSource = isFirebaseConfigured ? projects : FEATURED_GITHUB_PROJECTS
+
   const categories = useMemo(() => {
-    const unique = new Set(projects.map((p) => p.category).filter(Boolean))
+    const unique = new Set(displayedSource.map((p) => p.category).filter(Boolean))
     return ['All', ...Array.from(unique).sort()]
-  }, [projects])
+  }, [displayedSource])
 
   const filteredProjects = useMemo(() => {
     const term = searchQuery.trim().toLowerCase()
-    return projects.filter((project) => {
+    return displayedSource.filter((project) => {
       const matchesCategory =
         selectedCategory === 'All' || project.category === selectedCategory
       if (!matchesCategory) return false
@@ -88,91 +100,144 @@ export default function HomePage() {
         project.title.toLowerCase().includes(term) ||
         project.shortDescription.toLowerCase().includes(term) ||
         project.category.toLowerCase().includes(term) ||
-        project.technologies.some((tech) => tech.toLowerCase().includes(term))
+        (project.technologies || []).some((tech) =>
+          tech.toLowerCase().includes(term)
+        )
       )
     })
-  }, [projects, selectedCategory, searchQuery])
+  }, [displayedSource, selectedCategory, searchQuery])
 
-  const hasActiveFilters = selectedCategory !== 'All' || searchQuery.trim().length > 0
+  const hasActiveFilters =
+    selectedCategory !== 'All' || searchQuery.trim().length > 0
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      {/* Hero */}
-      <section className="relative py-16 sm:py-24 lg:py-28">
-        <div
-          className="bg-grid-pattern pointer-events-none absolute inset-x-0 -top-10 bottom-0 -z-10 opacity-70 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_30%,#000_40%,transparent_100%)]"
-          aria-hidden="true"
-        />
+      {/* Hero Section */}
+      <section className="py-16 sm:py-24">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <p className="font-mono text-xs font-medium uppercase tracking-widest text-electric-400">
+              Software Developer Portfolio
+            </p>
 
-        <div className="max-w-3xl animate-fade-up">
-          <div className="inline-flex items-center gap-2 rounded-full border border-electric-400/25 bg-electric-500/10 px-3.5 py-1.5 text-xs font-medium text-electric-300">
-            <span className="h-2 w-2 rounded-full bg-electric-400 animate-pulse" />
-            {SITE_CONFIG.availability}
-          </div>
-
-          <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl sm:leading-[1.08]">
-            Hi, I&apos;m{' '}
-            <span className="bg-gradient-to-r from-white via-electric-300 to-electric-500 bg-clip-text text-transparent">
+            <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
               {SITE_CONFIG.name}
-            </span>
-          </h1>
+            </h1>
 
-          <p className="mt-3 font-mono text-sm font-medium text-electric-400 sm:text-base">
-            &lt;{SITE_CONFIG.role} /&gt;
-          </p>
+            <p className="mt-4 max-w-2xl text-base font-medium leading-snug text-electric-300 sm:text-lg">
+              {SITE_CONFIG.headline}
+            </p>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            {SITE_CONFIG.tagline}
-          </p>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              {SITE_CONFIG.tagline}
+            </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#projects" className="btn-primary px-6 py-3 text-sm">
-              Explore Projects
-              <ArrowDownRight className="h-4 w-4" />
-            </a>
-            <a href="#contact" className="btn-secondary px-6 py-3 text-sm">
-              <Mail className="h-4 w-4 text-electric-400" />
-              Get in Touch
-            </a>
-            {SITE_CONFIG.githubUrl && (
-              <a
-                href={SITE_CONFIG.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-ghost px-4 py-3 text-sm"
-              >
-                <Github className="h-4 w-4" />
-                GitHub
+            {/* Primary CTA Buttons */}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#projects" className="btn-primary px-5 py-2.5">
+                View Projects
+                <ArrowDownRight className="h-4 w-4" />
               </a>
-            )}
+
+              {SITE_CONFIG.resumeUrl ? (
+                <a
+                  href={SITE_CONFIG.resumeUrl}
+                  download
+                  className="btn-secondary px-5 py-2.5"
+                >
+                  <FileDown className="h-4 w-4 text-electric-400" />
+                  Download Resume
+                </a>
+              ) : (
+                <Link to="/resume" className="btn-secondary px-5 py-2.5">
+                  <FileDown className="h-4 w-4 text-electric-400" />
+                  Download Resume
+                </Link>
+              )}
+            </div>
+
+            {/* Social Links */}
+            <div className="mt-6 flex flex-wrap items-center gap-5 text-sm text-slate-400">
+              {SITE_CONFIG.githubUrl && (
+                <a
+                  href={SITE_CONFIG.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                >
+                  <Github className="h-4 w-4 text-slate-300" />
+                  <span>GitHub</span>
+                </a>
+              )}
+              {SITE_CONFIG.linkedinUrl && (
+                <a
+                  href={SITE_CONFIG.linkedinUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                >
+                  <Linkedin className="h-4 w-4 text-slate-300" />
+                  <span>LinkedIn</span>
+                </a>
+              )}
+              {SITE_CONFIG.email && (
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                >
+                  <Mail className="h-4 w-4 text-slate-300" />
+                  <span>{SITE_CONFIG.email}</span>
+                </a>
+              )}
+            </div>
           </div>
 
-          {/* Highlights strip */}
-          <div className="mt-12 grid gap-4 sm:grid-cols-3">
-            {SITE_CONFIG.highlights.map((item) => (
-              <div
-                key={item.label}
-                className="rounded-xl border border-slate-800/80 bg-navy-850/60 px-4 py-3.5 backdrop-blur-sm"
-              >
-                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
-                  {item.label}
-                </p>
-                <p className="mt-1 text-sm font-semibold text-white">{item.value}</p>
-              </div>
-            ))}
+          {/* Portrait / Monogram Card */}
+          <div className="flex justify-start lg:col-span-4 lg:justify-end">
+            <div className="relative aspect-[4/5] w-56 overflow-hidden rounded-2xl border border-slate-800 bg-navy-850/90 sm:w-64 lg:w-72">
+              {SITE_CONFIG.photoUrl ? (
+                <img
+                  src={SITE_CONFIG.photoUrl}
+                  alt={SITE_CONFIG.name}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full flex-col items-center justify-between bg-gradient-to-b from-navy-800/80 to-navy-950 p-6">
+                  <div className="flex w-full items-center justify-between">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                      B.E. ECE
+                    </span>
+                    <span className="h-2 w-2 rounded-full bg-electric-400" />
+                  </div>
+
+                  <div className="flex h-28 w-28 items-center justify-center rounded-2xl border border-electric-400/25 bg-navy-900/90 text-4xl font-bold tracking-tight text-white">
+                    {SITE_CONFIG.shortName}
+                  </div>
+
+                  <div className="w-full border-t border-slate-800/80 pt-3 text-center">
+                    <p className="text-sm font-semibold text-white">
+                      {SITE_CONFIG.name}
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-400">
+                      Java &amp; Full Stack Developer
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* About */}
+      {/* About Me */}
       <section id="about" className="scroll-mt-24 border-t border-slate-800/70 py-16">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-electric-400">
-              01 · About
+              01 · About Me
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Focused on clarity, speed, and real-world impact.
+              Engineering mindset with a full-stack focus.
             </h2>
             <div className="mt-4 inline-flex items-center gap-2 text-sm text-slate-400">
               <MapPin className="h-4 w-4 text-electric-400" />
@@ -180,71 +245,67 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="space-y-4 lg:col-span-7">
+          <div className="space-y-4 lg:col-span-8">
             {SITE_CONFIG.aboutParagraphs.map((paragraph, idx) => (
               <p
                 key={idx}
-                className="text-sm leading-relaxed text-slate-300 sm:text-base"
+                className="text-sm leading-7 text-slate-300 sm:text-base"
               >
                 {paragraph}
               </p>
             ))}
 
-            <div className="grid gap-3 pt-2 sm:grid-cols-2">
-              <div className="flex items-start gap-3 rounded-xl border border-slate-800/80 bg-navy-850/60 p-4">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-electric-400" />
-                <div>
-                  <p className="text-sm font-semibold text-white">Cloud-Managed Content</p>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    New projects go live straight from Firestore with zero redeploys.
+            <div className="grid gap-4 pt-3 sm:grid-cols-3">
+              {SITE_CONFIG.aboutHighlights.map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xl border border-slate-800/85 bg-navy-850/70 px-4 py-3.5"
+                >
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                    {item.label}
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-white">
+                    {item.value}
                   </p>
                 </div>
-              </div>
-              <div className="flex items-start gap-3 rounded-xl border border-slate-800/80 bg-navy-850/60 p-4">
-                <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-electric-400" />
-                <div>
-                  <p className="text-sm font-semibold text-white">End-to-End Engineering</p>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    From responsive UI architecture to locked-down security rules.
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Skills */}
+      {/* Technical Skills — Exact 5 Cards */}
       <section id="skills" className="scroll-mt-24 border-t border-slate-800/70 py-16">
         <div className="mb-10">
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-electric-400">
-            02 · Skills &amp; Stack
+            02 · Technical Skills
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Technologies I work with
+            Core Technologies &amp; Tools
           </h2>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
-          {SITE_CONFIG.skillGroups.map((group, idx) => {
-            const icons = [Code2, Layers, Terminal]
-            const Icon = icons[idx % icons.length]
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {SITE_CONFIG.skillGroups.map((group) => {
+            const Icon = SKILL_ICON_MAP[group.key] || Code2
             return (
               <div
                 key={group.title}
-                className="rounded-2xl border border-slate-800/85 bg-navy-850/65 p-6 transition-colors hover:border-electric-400/35"
+                className="rounded-xl border border-slate-800/85 bg-navy-850/70 p-6 transition-colors duration-200 hover:border-slate-700"
               >
                 <div className="mb-4 flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-electric-400/25 bg-electric-500/10 text-electric-300">
-                    <Icon className="h-5 w-5" />
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/80 bg-navy-900 text-electric-400">
+                    <Icon className="h-4 w-4" />
                   </span>
-                  <h3 className="text-base font-semibold text-white">{group.title}</h3>
+                  <h3 className="text-base font-semibold text-white">
+                    {group.title}
+                  </h3>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="rounded-lg border border-slate-700/70 bg-navy-900/90 px-2.5 py-1 text-xs font-medium text-slate-200"
+                      className="rounded-md border border-slate-700/70 bg-navy-900/90 px-3 py-1 text-xs font-medium text-slate-200"
                     >
                       {item}
                     </span>
@@ -256,30 +317,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Dynamic Projects Section */}
+      {/* Projects Section */}
       <section id="projects" className="scroll-mt-24 border-t border-slate-800/70 py-16">
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="flex items-center gap-2.5">
-              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-electric-400">
-                03 · Projects
-              </p>
-              {isFirebaseConfigured && !error && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  Live from Firestore
-                </span>
-              )}
-            </div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-electric-400">
+              03 · Projects
+            </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Featured Work
+              Selected Work
             </h2>
             <p className="mt-1.5 text-sm text-slate-400">
-              Automatically synced and sorted by latest completion date.
+              {isFirebaseConfigured
+                ? 'Synced live from Cloud Firestore — strongest projects highlighted first.'
+                : 'Verified GitHub repositories preview. Connect Firebase to manage projects dynamically from the Admin Dashboard.'}
             </p>
           </div>
 
-          {isFirebaseConfigured && projects.length > 0 && (
+          {displayedSource.length > 2 && (
             <div className="relative w-full md:w-72">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
               <input
@@ -304,8 +359,8 @@ export default function HomePage() {
           )}
         </div>
 
-        {/* Category Filter Chips */}
-        {isFirebaseConfigured && categories.length > 1 && (
+        {/* Category filter chips */}
+        {categories.length > 2 && (
           <div className="mb-8 flex flex-wrap items-center gap-2">
             {categories.map((category) => {
               const active = selectedCategory === category
@@ -314,9 +369,9 @@ export default function HomePage() {
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${
+                  className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     active
-                      ? 'border-electric-400 bg-electric-500/20 text-electric-300 shadow-[0_0_16px_-4px_rgba(56,189,248,0.4)]'
+                      ? 'border-electric-400 bg-electric-500/20 text-electric-300'
                       : 'border-slate-800 bg-navy-850/70 text-slate-400 hover:border-slate-700 hover:text-white'
                   }`}
                 >
@@ -327,10 +382,7 @@ export default function HomePage() {
           </div>
         )}
 
-        {/* Unconfigured Notice */}
-        {!isFirebaseConfigured && <FirebaseSetupNotice />}
-
-        {/* Loading State */}
+        {/* Loading State (Firebase mode) */}
         {isFirebaseConfigured && loading && (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[0, 1, 2].map((item) => (
@@ -339,7 +391,7 @@ export default function HomePage() {
           </div>
         )}
 
-        {/* Error State */}
+        {/* Error State (Firebase mode) */}
         {isFirebaseConfigured && !loading && error && (
           <EmptyState
             icon={AlertCircle}
@@ -359,7 +411,7 @@ export default function HomePage() {
           />
         )}
 
-        {/* Empty State (No published projects yet) */}
+        {/* Empty State (Firebase connected, 0 published docs) */}
         {isFirebaseConfigured && !loading && !error && projects.length === 0 && (
           <EmptyState
             icon={FolderGit2}
@@ -369,10 +421,9 @@ export default function HomePage() {
         )}
 
         {/* Empty Filter Result */}
-        {isFirebaseConfigured &&
-          !loading &&
+        {!loading &&
           !error &&
-          projects.length > 0 &&
+          displayedSource.length > 0 &&
           filteredProjects.length === 0 && (
             <EmptyState
               icon={Search}
@@ -396,44 +447,107 @@ export default function HomePage() {
           )}
 
         {/* Project Cards Grid */}
-        {isFirebaseConfigured && !loading && !error && filteredProjects.length > 0 && (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
+        {!loading && !error && filteredProjects.length > 0 && (
+          <div className="grid gap-6 md:grid-cols-2">
+            {filteredProjects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
             ))}
+          </div>
+        )}
+
+        {/* Compact Firebase setup note when running without secrets */}
+        {!isFirebaseConfigured && (
+          <div className="mt-8">
+            <FirebaseSetupNotice compact />
           </div>
         )}
       </section>
 
+      {/* Education Timeline */}
+      <section id="education" className="scroll-mt-24 border-t border-slate-800/70 py-16">
+        <div className="mb-10">
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-electric-400">
+            04 · Education
+          </p>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Academic Background
+          </h2>
+        </div>
+
+        <div className="relative space-y-6 border-l border-slate-800 pl-6 sm:pl-8">
+          {SITE_CONFIG.education.map((edu) => (
+            <div key={edu.degree} className="relative">
+              <span
+                className="absolute -left-[31px] top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-electric-400 bg-navy-900 sm:-left-[39px]"
+                aria-hidden="true"
+              />
+              <div className="rounded-xl border border-slate-800/85 bg-navy-850/70 p-6">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-700/80 bg-navy-900 text-electric-400">
+                      <GraduationCap className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-semibold text-white">
+                        {edu.degree}
+                      </h3>
+                      <p className="mt-0.5 text-sm text-slate-400">
+                        {edu.institution}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="inline-flex w-fit rounded-full border border-slate-700/70 bg-navy-900 px-3 py-1 font-mono text-xs text-electric-300">
+                    {edu.period}
+                  </span>
+                </div>
+
+                <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                  {edu.summary}
+                </p>
+
+                {edu.focusAreas?.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {edu.focusAreas.map((area) => (
+                      <span
+                        key={area}
+                        className="rounded-md border border-slate-700/70 bg-navy-900/90 px-2.5 py-1 text-xs text-slate-300"
+                      >
+                        {area}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Contact */}
       <section id="contact" className="scroll-mt-24 border-t border-slate-800/70 pt-16">
-        <div className="relative overflow-hidden rounded-3xl border border-electric-400/20 bg-gradient-to-br from-navy-850 via-navy-800/90 to-navy-950 p-8 sm:p-12">
-          <div
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-electric-500/15 blur-3xl"
-            aria-hidden="true"
-          />
-          <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+        <div className="rounded-2xl border border-slate-800/85 bg-navy-850/80 p-8 sm:p-10">
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-electric-400">
-                04 · Contact
+                05 · Contact
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Let&apos;s build something meaningful together.
+                Open to software development opportunities.
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Have a project idea, collaboration opportunity, or engineering role in
-                mind? Reach out directly via email or explore my repositories on GitHub.
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base">
+                Recruiters, hiring managers, and developers can reach me directly
+                by email or connect on GitHub and LinkedIn.
               </p>
             </div>
+
             <div className="flex flex-wrap items-center gap-3">
               {SITE_CONFIG.email && (
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="btn-primary px-6 py-3 text-sm"
+                  className="btn-primary px-5 py-2.5"
                 >
                   <Mail className="h-4 w-4" />
-                  Send Email
-                  <ArrowRight className="h-4 w-4" />
+                  Email Me
                 </a>
               )}
               {SITE_CONFIG.githubUrl && (
@@ -441,10 +555,21 @@ export default function HomePage() {
                   href={SITE_CONFIG.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-secondary px-6 py-3 text-sm"
+                  className="btn-secondary px-5 py-2.5"
                 >
                   <Github className="h-4 w-4" />
-                  View GitHub
+                  GitHub
+                </a>
+              )}
+              {SITE_CONFIG.linkedinUrl && (
+                <a
+                  href={SITE_CONFIG.linkedinUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-secondary px-5 py-2.5"
+                >
+                  <Linkedin className="h-4 w-4" />
+                  LinkedIn
                 </a>
               )}
             </div>

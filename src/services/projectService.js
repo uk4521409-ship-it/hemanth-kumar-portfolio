@@ -61,6 +61,7 @@ export function normalizeProjectDoc(snapshot) {
     completionDate: data.completionDate || '',
     status: data.status === 'In Progress' ? 'In Progress' : 'Completed',
     published: Boolean(data.published),
+    featured: Boolean(data.featured),
     createdAt: data.createdAt || null,
     updatedAt: data.updatedAt || null,
     createdBy: data.createdBy || '',
@@ -69,6 +70,8 @@ export function normalizeProjectDoc(snapshot) {
 
 export function sortProjectsByCompletionDate(projects) {
   return [...projects].sort((a, b) => {
+    const featuredCompare = Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+    if (featuredCompare !== 0) return featuredCompare
     const dateCompare = (b.completionDate || '').localeCompare(a.completionDate || '')
     if (dateCompare !== 0) return dateCompare
     return toTimestampMs(b.createdAt) - toTimestampMs(a.createdAt)
@@ -98,6 +101,7 @@ function sanitizeProjectPayload(input) {
     completionDate: input.completionDate.trim(),
     status: input.status === 'In Progress' ? 'In Progress' : 'Completed',
     published: Boolean(input.published),
+    featured: Boolean(input.featured),
   }
 }
 

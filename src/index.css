@@ -7,18 +7,20 @@
     background-color: #070d1b;
     color: #f8fafc;
     font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    scroll-behavior: smooth;
   }
 
   body {
     overflow-x: hidden;
     background-color: #070d1b;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(37, 99, 235, 0.16), transparent),
-      radial-gradient(ellipse 60% 40% at 85% 30%, rgba(14, 165, 233, 0.08), transparent);
-    background-attachment: fixed;
+    background-image: radial-gradient(
+      ellipse 70% 40% at 50% -10%,
+      rgba(37, 99, 235, 0.12),
+      transparent
+    );
+    background-repeat: no-repeat;
   }
 
-  /* Custom dark scrollbar */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -27,37 +29,30 @@
     background: #050a14;
   }
   ::-webkit-scrollbar-thumb {
-    background: #162447;
+    background: #1e293b;
     border-radius: 9999px;
     border: 2px solid #050a14;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2563eb;
+    background: #334155;
   }
 }
 
 @layer components {
-  .bg-grid-pattern {
-    background-size: 48px 48px;
-    background-image:
-      linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
-  }
-
   .glass-panel {
-    @apply bg-navy-850/80 backdrop-blur-xl border border-slate-800/80;
+    @apply border border-slate-800/80 bg-navy-850/80 backdrop-blur-md;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-electric-500 px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-electric-600 hover:shadow-[0_0_24px_-4px_rgba(37,99,235,0.65)] focus:outline-none focus:ring-2 focus:ring-electric-400/60 focus:ring-offset-2 focus:ring-offset-navy-900 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-electric-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-electric-600 focus:outline-none focus:ring-2 focus:ring-electric-400/60 focus:ring-offset-2 focus:ring-offset-navy-900 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700/80 bg-navy-800/80 px-4 py-2.5 text-sm font-medium text-slate-100 transition-all duration-200 hover:border-electric-400/50 hover:bg-navy-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-electric-400/40 focus:ring-offset-2 focus:ring-offset-navy-900 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700/80 bg-navy-800/70 px-4 py-2.5 text-sm font-medium text-slate-100 transition-colors duration-200 hover:border-slate-500 hover:bg-navy-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-electric-400/40 focus:ring-offset-2 focus:ring-offset-navy-900 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors duration-200 hover:bg-navy-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-electric-400/40;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors duration-200 hover:bg-navy-800/70 hover:text-white focus:outline-none focus:ring-2 focus:ring-electric-400/40;
   }
 
   .input-field {
@@ -68,6 +63,20 @@
     background: linear-gradient(90deg, #0f1a33 25%, #162447 50%, #0f1a33 75%);
     background-size: 200% 100%;
     @apply animate-shimmer;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+  header,
+  footer,
+  .no-print {
+    display: none !important;
   }
 }
 

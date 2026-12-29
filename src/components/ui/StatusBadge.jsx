@@ -10,7 +10,7 @@ export function ProjectStatusBadge({ status }) {
     >
       <span
         className={`h-1.5 w-1.5 rounded-full ${
-          isCompleted ? 'bg-emerald-400' : 'bg-amber-400 animate-pulse'
+          isCompleted ? 'bg-emerald-400' : 'bg-amber-400'
         }`}
       />
       {isCompleted ? 'Completed' : 'In Progress'}

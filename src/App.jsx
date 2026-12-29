@@ -7,6 +7,7 @@ import ToastContainer from './components/ui/ToastContainer'
 import ProtectedRoute from './components/admin/ProtectedRoute'
 import HomePage from './pages/HomePage'
 import ProjectDetailsPage from './pages/ProjectDetailsPage'
+import ResumePage from './pages/ResumePage'
 import AdminLoginPage from './pages/AdminLoginPage'
 import AdminDashboardPage from './pages/AdminDashboardPage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -22,6 +23,7 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/projects/:id" element={<ProjectDetailsPage />} />
+                <Route path="/resume" element={<ResumePage />} />
                 <Route path="/admin/login" element={<AdminLoginPage />} />
                 <Route
                   path="/admin"

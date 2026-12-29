@@ -30,6 +30,7 @@ const EMPTY_FORM = {
   completionDate: todayIsoDate(),
   status: 'Completed',
   published: true,
+  featured: false,
 }
 
 export default function ProjectFormModal({
@@ -72,6 +73,7 @@ export default function ProjectFormModal({
         completionDate: project.completionDate || todayIsoDate(),
         status: project.status === 'In Progress' ? 'In Progress' : 'Completed',
         published: Boolean(project.published),
+        featured: Boolean(project.featured),
       })
       initialImagePathRef.current = project.imagePath || ''
     } else {
@@ -587,24 +589,44 @@ export default function ProjectFormModal({
             }}
           />
 
-          {/* Publish Toggle */}
-          <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-slate-800 bg-navy-950/70 p-4 transition-colors hover:border-electric-400/35">
-            <div>
-              <p className="text-sm font-semibold text-white">
-                Publish on Public Portfolio
-              </p>
-              <p className="mt-0.5 text-xs text-slate-400">
-                When enabled, visitors can immediately see this project on the home page.
-              </p>
-            </div>
-            <input
-              type="checkbox"
-              checked={values.published}
-              onChange={(e) => updateField('published', e.target.checked)}
-              className="peer sr-only"
-            />
-            <span className="relative h-6 w-11 shrink-0 rounded-full bg-slate-700 transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-electric-500 peer-checked:after:translate-x-5" />
-          </label>
+          {/* Publish & Featured Toggles */}
+          <div className="space-y-3">
+            <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-slate-800 bg-navy-950/70 p-4 transition-colors hover:border-electric-400/35">
+              <div>
+                <p className="text-sm font-semibold text-white">
+                  Highlight as Featured Project
+                </p>
+                <p className="mt-0.5 text-xs text-slate-400">
+                  Featured projects appear first on the portfolio before chronological sorting.
+                </p>
+              </div>
+              <input
+                type="checkbox"
+                checked={values.featured}
+                onChange={(e) => updateField('featured', e.target.checked)}
+                className="peer sr-only"
+              />
+              <span className="relative h-6 w-11 shrink-0 rounded-full bg-slate-700 transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-electric-500 peer-checked:after:translate-x-5" />
+            </label>
+
+            <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-slate-800 bg-navy-950/70 p-4 transition-colors hover:border-electric-400/35">
+              <div>
+                <p className="text-sm font-semibold text-white">
+                  Publish on Public Portfolio
+                </p>
+                <p className="mt-0.5 text-xs text-slate-400">
+                  When enabled, visitors can immediately see this project on the home page.
+                </p>
+              </div>
+              <input
+                type="checkbox"
+                checked={values.published}
+                onChange={(e) => updateField('published', e.target.checked)}
+                className="peer sr-only"
+              />
+              <span className="relative h-6 w-11 shrink-0 rounded-full bg-slate-700 transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-electric-500 peer-checked:after:translate-x-5" />
+            </label>
+          </div>
 
           {/* Footer Actions */}
           <div className="flex items-center justify-end gap-3 border-t border-slate-800 pt-5">
