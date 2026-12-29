@@ -94,16 +94,14 @@ export default function ProjectCard({ project, variant = 'default' }) {
     </div>
   )
 
-  const badgeOverlay = (
+  const badgeOverlay = hasValidImage && project.featured ? (
     <div className="absolute right-3 top-3 flex items-center gap-1.5">
-      {project.featured && (
-        <span className="inline-flex items-center gap-1 rounded-md border border-electric-400/40 bg-navy-950/90 px-2 py-0.5 text-[11px] font-medium text-electric-300 backdrop-blur-sm">
-          <Star className="h-3 w-3" />
-          Featured
-        </span>
-      )}
+      <span className="inline-flex items-center gap-1 rounded-md border border-electric-400/40 bg-navy-950/90 px-2 py-0.5 text-[11px] font-medium text-electric-300 backdrop-blur-sm">
+        <Star className="h-3 w-3" />
+        Featured
+      </span>
     </div>
-  )
+  ) : null
 
   const mediaElement = isExternalPreview ? (
     <div
@@ -146,11 +144,17 @@ export default function ProjectCard({ project, variant = 'default' }) {
       >
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <ProjectStatusBadge status={project.status} />
               <span className="rounded-md border border-slate-700/70 bg-navy-900 px-2 py-0.5 text-[11px] font-medium text-slate-300">
                 {project.category}
               </span>
+              {!hasValidImage && project.featured && (
+                <span className="inline-flex items-center gap-1 rounded-md border border-electric-400/35 bg-electric-500/15 px-2 py-0.5 text-[11px] font-medium text-electric-300">
+                  <Star className="h-3 w-3" />
+                  Featured
+                </span>
+              )}
             </div>
             {project.completionDate && (
               <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-400">

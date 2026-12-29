@@ -301,7 +301,12 @@ export default function HomePage() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {SITE_CONFIG.skillGroups.map((group, index) => {
             const Icon = SKILL_ICON_MAP[group.key] || Code2
-            const spanClass = index < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
+            const spanClass =
+              index < 3
+                ? 'lg:col-span-2'
+                : index === 4
+                  ? 'sm:col-span-2 lg:col-span-3'
+                  : 'lg:col-span-3'
             return (
               <div
                 key={group.title}
