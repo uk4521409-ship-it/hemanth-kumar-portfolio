@@ -16,11 +16,13 @@ import {
   RefreshCw,
   Search,
   Server,
+  UploadCloud,
   Wrench,
   X,
 } from 'lucide-react'
 import { FEATURED_GITHUB_PROJECTS, SITE_CONFIG } from '../config/siteConfig'
 import { isFirebaseConfigured } from '../config/firebase'
+import { useAuth } from '../context/AuthContext'
 import {
   getFriendlyFirebaseError,
   subscribePublishedProjects,
@@ -40,6 +42,7 @@ const SKILL_ICON_MAP = {
 
 export default function HomePage() {
   const { hash } = useLocation()
+  const { user, isAdmin } = useAuth()
   const [projects, setProjects] = useState([])
   const [loading, setLoading] = useState(isFirebaseConfigured)
   const [error, setError] = useState('')
@@ -274,39 +277,67 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Technical Skills — Exact 5 Cards */}
+      {/* Technical Skills — Balanced 3 + 2 Bento Grid */}
       <section id="skills" className="scroll-mt-24 border-t border-slate-800/70 py-16">
-        <div className="mb-10">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-electric-400">
-            02 · Technical Skills
+        <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-electric-400">
+              02 · Technical Skills
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Core Technologies &amp; Tools
+            </h2>
+          </div>
+          <p className="text-sm text-slate-400">
+            5 categories ·{' '}
+            {SITE_CONFIG.skillGroups.reduce(
+              (sum, group) => sum + group.items.length,
+              0
+            )}{' '}
+            core skills
           </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Core Technologies &amp; Tools
-          </h2>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SITE_CONFIG.skillGroups.map((group) => {
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+          {SITE_CONFIG.skillGroups.map((group, index) => {
             const Icon = SKILL_ICON_MAP[group.key] || Code2
+            const spanClass = index < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
             return (
               <div
                 key={group.title}
-                className="rounded-xl border border-slate-800/85 bg-navy-850/70 p-6 transition-colors duration-200 hover:border-slate-700"
+                className={`group flex flex-col rounded-xl border border-slate-800/90 bg-navy-850/75 p-6 transition-colors duration-200 hover:border-electric-400/40 ${spanClass}`}
               >
-                <div className="mb-4 flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/80 bg-navy-900 text-electric-400">
-                    <Icon className="h-4 w-4" />
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-electric-400/20 bg-electric-500/10 text-electric-300 transition-colors group-hover:border-electric-400/40">
+                      <Icon className="h-[18px] w-[18px]" />
+                    </span>
+                    <div>
+                      <h3 className="text-base font-semibold text-white">
+                        {group.title}
+                      </h3>
+                      {group.subtitle && (
+                        <p className="mt-0.5 text-xs text-slate-400">
+                          {group.subtitle}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <span className="shrink-0 rounded-full border border-slate-700/70 bg-navy-900 px-2 py-0.5 font-mono text-[10px] text-slate-400">
+                    {group.items.length}
                   </span>
-                  <h3 className="text-base font-semibold text-white">
-                    {group.title}
-                  </h3>
                 </div>
-                <div className="flex flex-wrap gap-2">
+
+                <div className="mt-5 flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="rounded-md border border-slate-700/70 bg-navy-900/90 px-3 py-1 text-xs font-medium text-slate-200"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/75 bg-navy-900/90 px-3 py-1.5 text-xs font-medium text-slate-100 transition-colors hover:border-electric-400/45 hover:text-white"
                     >
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-electric-400/80"
+                        aria-hidden="true"
+                      />
                       {item}
                     </span>
                   ))}
@@ -330,34 +361,75 @@ export default function HomePage() {
             <p className="mt-1.5 text-sm text-slate-400">
               {isFirebaseConfigured
                 ? 'Synced live from Cloud Firestore — strongest projects highlighted first.'
-                : 'Verified GitHub repositories preview. Connect Firebase to manage projects dynamically from the Admin Dashboard.'}
+                : 'Verified GitHub repositories preview. Connect Firebase to upload and manage projects dynamically.'}
             </p>
           </div>
 
-          {displayedSource.length > 2 && (
-            <div className="relative w-full md:w-72">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search title or tech stack..."
-                className="input-field py-2 pl-9 pr-9 text-sm"
-                aria-label="Search projects"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-white"
-                  aria-label="Clear search"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
-          )}
+          <div className="flex flex-wrap items-center gap-3">
+            {user && isAdmin && (
+              <Link
+                to="/admin/upload"
+                className="btn-primary px-4 py-2 text-xs"
+              >
+                <UploadCloud className="h-4 w-4" />
+                Upload Project
+              </Link>
+            )}
+
+            {displayedSource.length > 2 && (
+              <div className="relative w-full md:w-64">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search title or tech..."
+                  className="input-field py-2 pl-9 pr-9 text-sm"
+                  aria-label="Search projects"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-white"
+                    aria-label="Clear search"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
         </div>
+
+        {/* Project summary strip */}
+        {!loading && !error && displayedSource.length > 0 && (
+          <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400">
+            <span>
+              <strong className="font-semibold text-white">
+                {displayedSource.length}
+              </strong>{' '}
+              {displayedSource.length === 1 ? 'Project' : 'Projects'}
+            </span>
+            <span className="h-3 w-px bg-slate-800" aria-hidden="true" />
+            <span>
+              <strong className="font-semibold text-white">
+                {displayedSource.filter((p) => p.status === 'Completed').length}
+              </strong>{' '}
+              Completed
+            </span>
+            <span className="h-3 w-px bg-slate-800" aria-hidden="true" />
+            <span>
+              <strong className="font-semibold text-white">
+                {displayedSource.filter((p) => Boolean(p.liveDemoUrl)).length}
+              </strong>{' '}
+              Live Demo
+              {displayedSource.filter((p) => Boolean(p.liveDemoUrl)).length === 1
+                ? ''
+                : 's'}
+            </span>
+          </div>
+        )}
 
         {/* Category filter chips */}
         {categories.length > 2 && (
@@ -446,12 +518,33 @@ export default function HomePage() {
             />
           )}
 
-        {/* Project Cards Grid */}
+        {/* Project Cards: Spotlight #1 + Balanced Grid */}
         {!loading && !error && filteredProjects.length > 0 && (
-          <div className="grid gap-6 md:grid-cols-2">
-            {filteredProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
+          <div className="space-y-6">
+            {filteredProjects[0].featured && (
+              <ProjectCard project={filteredProjects[0]} variant="spotlight" />
+            )}
+
+            {(() => {
+              const rest = filteredProjects[0].featured
+                ? filteredProjects.slice(1)
+                : filteredProjects
+              if (rest.length === 0) return null
+              if (rest.length === 1) {
+                return <ProjectCard project={rest[0]} variant="spotlight" />
+              }
+              const colsClass =
+                rest.length === 2
+                  ? 'md:grid-cols-2'
+                  : 'sm:grid-cols-2 lg:grid-cols-3'
+              return (
+                <div className={`grid gap-6 ${colsClass}`}>
+                  {rest.map((project) => (
+                    <ProjectCard key={project.id} project={project} />
+                  ))}
+                </div>
+              )
+            })()}
           </div>
         )}
 

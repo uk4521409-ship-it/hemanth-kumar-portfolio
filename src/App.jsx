@@ -10,6 +10,7 @@ import ProjectDetailsPage from './pages/ProjectDetailsPage'
 import ResumePage from './pages/ResumePage'
 import AdminLoginPage from './pages/AdminLoginPage'
 import AdminDashboardPage from './pages/AdminDashboardPage'
+import ProjectUploadPage from './pages/ProjectUploadPage'
 import NotFoundPage from './pages/NotFoundPage'
 
 export default function App() {
@@ -30,6 +31,30 @@ export default function App() {
                   element={
                     <ProtectedRoute>
                       <AdminDashboardPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/upload"
+                  element={
+                    <ProtectedRoute>
+                      <ProjectUploadPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/projects/new"
+                  element={
+                    <ProtectedRoute>
+                      <ProjectUploadPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/projects/:id/edit"
+                  element={
+                    <ProtectedRoute>
+                      <ProjectUploadPage />
                     </ProtectedRoute>
                   }
                 />

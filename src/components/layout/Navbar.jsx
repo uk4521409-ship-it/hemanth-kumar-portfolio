@@ -52,12 +52,20 @@ export default function Navbar() {
               </Link>
             ))}
           {isAdminArea && (
-            <Link
-              to="/"
-              className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-navy-800/80 hover:text-white"
-            >
-              View Portfolio
-            </Link>
+            <>
+              <Link
+                to="/"
+                className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-navy-800/80 hover:text-white"
+              >
+                View Portfolio
+              </Link>
+              <Link
+                to="/admin/upload"
+                className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-navy-800/80 hover:text-white"
+              >
+                Upload Project
+              </Link>
+            </>
           )}
           <div className="ml-2 h-5 w-px bg-slate-800" aria-hidden="true" />
           <Link
@@ -100,13 +108,22 @@ export default function Navbar() {
                 </Link>
               ))}
             {isAdminArea && (
-              <Link
-                to="/"
-                onClick={handleNavClick}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-navy-800 hover:text-white"
-              >
-                View Portfolio
-              </Link>
+              <>
+                <Link
+                  to="/"
+                  onClick={handleNavClick}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-navy-800 hover:text-white"
+                >
+                  View Portfolio
+                </Link>
+                <Link
+                  to="/admin/upload"
+                  onClick={handleNavClick}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-navy-800 hover:text-white"
+                >
+                  Upload Project
+                </Link>
+              </>
             )}
             <Link
               to={user && isAdmin ? '/admin' : '/admin/login'}

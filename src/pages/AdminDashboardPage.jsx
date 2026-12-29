@@ -17,7 +17,9 @@ import {
   RefreshCw,
   Search,
   Sparkles,
+  Star,
   Trash2,
+  UploadCloud,
   X,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
@@ -33,7 +35,6 @@ import { formatDisplayDate } from '../utils/validators'
 import sampleProjects from '../../docs/sample-projects.json'
 import { ProjectStatusBadge, PublishBadge } from '../components/ui/StatusBadge'
 import EmptyState from '../components/ui/EmptyState'
-import ProjectFormModal from '../components/admin/ProjectFormModal'
 import ConfirmModal from '../components/admin/ConfirmModal'
 
 const FILTERS = ['All', 'Published', 'Drafts', 'Completed', 'In Progress']
@@ -49,9 +50,6 @@ export default function AdminDashboardPage() {
 
   const [search, setSearch] = useState('')
   const [activeFilter, setActiveFilter] = useState('All')
-
-  const [formOpen, setFormOpen] = useState(false)
-  const [editingProject, setEditingProject] = useState(null)
 
   const [projectToDelete, setProjectToDelete] = useState(null)
   const [deleting, setDeleting] = useState(false)
@@ -102,26 +100,6 @@ export default function AdminDashboardPage() {
       )
     })
   }, [projects, activeFilter, search])
-
-  const openCreateModal = () => {
-    setEditingProject(null)
-    setFormOpen(true)
-  }
-
-  const openEditModal = (project) => {
-    setEditingProject(project)
-    setFormOpen(true)
-  }
-
-  const handleSaved = (action, title) => {
-    setFormOpen(false)
-    setEditingProject(null)
-    toast.success(
-      action === 'updated'
-        ? `Updated "${title}".`
-        : `Added "${title}" to Cloud Firestore.`
-    )
-  }
 
   const handleTogglePublish = async (project) => {
     setTogglingId(project.id)
@@ -195,10 +173,10 @@ export default function AdminDashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <button type="button" onClick={openCreateModal} className="btn-primary">
-            <Plus className="h-4 w-4" />
-            Add New Project
-          </button>
+          <Link to="/admin/upload" className="btn-primary">
+            <UploadCloud className="h-4 w-4" />
+            Upload New Project
+          </Link>
           <button type="button" onClick={handleSignOut} className="btn-secondary">
             <LogOut className="h-4 w-4" />
             Sign Out
@@ -320,10 +298,10 @@ export default function AdminDashboardPage() {
             description="Add your first portfolio project now, or import 3 starter sample projects directly into Cloud Firestore to preview the full experience."
             action={
               <>
-                <button type="button" onClick={openCreateModal} className="btn-primary">
+                <Link to="/admin/upload" className="btn-primary">
                   <Plus className="h-4 w-4" />
-                  Add First Project
-                </button>
+                  Upload First Project
+                </Link>
                 <button
                   type="button"
                   onClick={handleSeedSamples}
@@ -403,9 +381,17 @@ export default function AdminDashboardPage() {
                               )}
                             </div>
                             <div className="min-w-0">
-                              <p className="truncate font-semibold text-white">
-                                {project.title}
-                              </p>
+                              <div className="flex items-center gap-1.5">
+                                <p className="truncate font-semibold text-white">
+                                  {project.title}
+                                </p>
+                                {project.featured && (
+                                  <Star
+                                    className="h-3.5 w-3.5 shrink-0 text-electric-400"
+                                    title="Featured project"
+                                  />
+                                )}
+                              </div>
                               <div className="mt-1 flex items-center gap-2 text-xs text-slate-500">
                                 {project.githubUrl && (
                                   <a
@@ -470,14 +456,13 @@ export default function AdminDashboardPage() {
                             >
                               <Eye className="h-4 w-4" />
                             </Link>
-                            <button
-                              type="button"
-                              onClick={() => openEditModal(project)}
+                            <Link
+                              to={`/admin/projects/${project.id}/edit`}
                               className="rounded-lg border border-slate-700/80 bg-navy-900 p-2 text-slate-300 transition-colors hover:border-electric-400/50 hover:text-electric-300"
                               title="Edit project"
                             >
                               <Pencil className="h-4 w-4" />
-                            </button>
+                            </Link>
                             <button
                               type="button"
                               onClick={() => setProjectToDelete(project)}
@@ -558,14 +543,13 @@ export default function AdminDashboardPage() {
                     >
                       <Eye className="h-3.5 w-3.5" />
                     </Link>
-                    <button
-                      type="button"
-                      onClick={() => openEditModal(project)}
+                    <Link
+                      to={`/admin/projects/${project.id}/edit`}
                       className="btn-secondary px-2.5 py-1.5 text-xs"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                       Edit
-                    </button>
+                    </Link>
                     <button
                       type="button"
                       onClick={() => setProjectToDelete(project)}
@@ -581,18 +565,6 @@ export default function AdminDashboardPage() {
           </>
         )}
       </div>
-
-      {/* Add / Edit Modal */}
-      <ProjectFormModal
-        open={formOpen}
-        project={editingProject}
-        userUid={user?.uid}
-        onClose={() => {
-          setFormOpen(false)
-          setEditingProject(null)
-        }}
-        onSaved={handleSaved}
-      />
 
       {/* Delete Confirmation Modal */}
       <ConfirmModal
